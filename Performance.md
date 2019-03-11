@@ -4,7 +4,7 @@ __PathwayMatcher__ was benchmarked against different reference datasets covering
 
 In all cases, response time increases with query size until reaching a plateau indicative of a near-complete coverage of pathways for the given input type. As expected, protein identifiers provide the lowest response time, completing within less than a minute. Mapping peptides and genetic variants to proteins adds additional computation complexity resulting in response time of approximately one and two minutes, respectively. Finally, proteoform matching, the most demanding task computationally, shows a response time increasing linearly until reaching 3.5 min. 
 
-![](https://github.com/LuisFranciscoHS/PathwayMatcher/blob/master/figures/performance/PerformanceAll.png)
+![](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/blob/master/figures/performance/PerformanceAll.png)
 
 *Response time of PathwayMatcher using (A) proteins in blue, (B) proteoforms in green, (C) peptides in yellow, and (D) genetic variants in red. Response time in minutes is plotted against query size. Mean is displayed as solid line and 95% range as ribbon.*
 
