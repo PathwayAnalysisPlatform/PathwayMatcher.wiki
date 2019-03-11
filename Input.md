@@ -134,7 +134,7 @@ A proteoform defines a specific state of a protein. It is composed by the protei
 
 Since there is no universally accepted standard way to represent proteoforms we employ a simple custom representation as shown in the following image. It comprises a section for accession with an isoform and a section PTM set. The only mandatory part is the protein accession. The isoform and the PTMs are optional. When no isoform is specified, the default UniProt<sup>[\[5\]](#references)</sup> sequence is taken by default, also known as isoform 1.
 
-![Image of the proteoform simple format explanation.](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/blob/master/docs/figures/proteoform_simple_format.png)
+![Image of the proteoform simple format explanation.](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/blob/master/figures/wiki/proteoform_simple_format.png)
 
  Each PTM is specified using a modification identifier and a site, separated by ':'(semicolon). For example: "00046:133". The identifier is a 5 digit id from the PSI-MOD Protein Modification Onthology <sup>[\[7\]](#references)</sup>, [O-phospho-L-serine](https://www.ebi.ac.uk/ols/ontologies/mod/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FMOD_00046) in the example. The site is a number specifying the position of the modified amino acid on the canonical protein sequence as defined by Uniprot. 
 
