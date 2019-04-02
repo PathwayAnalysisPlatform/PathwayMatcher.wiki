@@ -13,7 +13,7 @@ The commands are the same as with the [executable jar](#executable-jar) after re
 
 Example with a protein list:
 ~~~~
-pathwaymatcher -t uniprot [options]
+pathwaymatcher match-uniprot [options]
 ~~~~
 
 # Galaxy
@@ -38,45 +38,47 @@ When finish adding input files (and, if it is the case, *output options*), click
 
 ### Protein list
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t uniprot [options]
+java -jar PathwayMatcher-X.Y.Z.jar match-uniprot [options]
 ~~~~
 Example:
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t ensembl -i <path/file_name> -o <path/file_name>
+java -jar PathwayMatcher-X.Y.Z.jar match-ensembl -i <path/file_name> -o <path/file_name>
 ~~~~
 
 ### Proteoforms
 List of proteins identified by Uniprot Accession number with associated post-translational modifications indicating the the MOD onthology ids and sites in the protein sequence.
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t proteoform -m <match_type> [options]
+java -jar PathwayMatcher-X.Y.Z.jar match-proteoforms -m <match_type> [options]
 ~~~~
 
 ### Peptide list
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t peptide -f <path/fasta_file.fasta> [options]
+java -jar PathwayMatcher-X.Y.Z.jar match-peptides -f <path/fasta_file.fasta> [options]
 ~~~~
 Example:
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t peptide -i <path/file_name> -f <path/fasta_file.fasta> -o <path/file_name>
+java -jar PathwayMatcher-X.Y.Z.jar match-peptides -i <path/file_name> -f <path/fasta_file.fasta> -o <path/file_name>
 ~~~~
 
 ### Peptide list with PTMs
 List of peptides with associated post-translational modifications indicating the the MOD onthology ids and sites in the protein sequence.
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t modifiedpeptide -f <path/fasta_file.fasta> -m <match_type> [options]
+java -jar PathwayMatcher-X.Y.Z.jar match-modified-peptides -f <path/fasta_file.fasta> -m <match_type> [options]
 ~~~~
 
 ### SNPs
 * List of rsId
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t rsid -i ./snpList.txt -o ./output.csv [options]
+java -jar PathwayMatcher-X.Y.Z.jar match-rsids -i ./snpList.txt -o ./output.csv [options]
 ~~~~
 * List of chromosome and base pairs
 ~~~~
-java -jar PathwayMatcher-X.Y.Z.jar -t chrbp -i ./variantList.txt -o ./output.csv [options]
+java -jar PathwayMatcher-X.Y.Z.jar match-chrbp -i ./variantList.txt -o ./output.csv [options]
 ~~~~
 
 # Docker Container
+
+// TODO: Update this section
 
 In the Docker Terminal, run the command to start a new container _myContainer_ from the PathwayMatcher image:
 ~~~~
@@ -101,5 +103,5 @@ docker run \
  -t uniprot \
  -i /home/input/inputFile.txt \
  -o /home/output/ \
- -tlp - g 
+ -T - g 
 ~~~~

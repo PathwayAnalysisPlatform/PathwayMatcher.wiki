@@ -20,7 +20,7 @@ For the Genes, Genetic variants, Ensembl and proteoforms an extra column is adde
 * __RSID__
 * __Proteoform__: The set of post-translational modifications with their PSI-MOD type and coordinate.
 
-In case the command line argument "-tlp" is not used, then the last two columns about top level pathways are not shown.
+In case the command line argument "-T" is not used, then the last two columns about top level pathways are not shown.
 
 # Analysis
 
