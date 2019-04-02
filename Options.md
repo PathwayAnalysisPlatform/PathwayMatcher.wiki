@@ -15,72 +15,45 @@ It is possible to customize the functions of PathwayMatcher using command line a
   match-modified-peptides | Match a list of peptides with post translational modifications|
   help         |            Displays help information about the specified command|
 
-### Command line arguments for genes, uniprot, ensembl, vcf, chrbp and rsids
+### Command line arguments for __genes__, __uniprot__, __ensembl__, __vcf__, __chrbp__ and __rsids__
 | Argument | Description | Required
 | --- | --- | -- |
 | `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
 | `-o,--output <file>` | Output file path and name | No |
-| `-r,--range <int>` | Plus minus positions for the same PTM site | No |
 | `-T, --toplevelpathways` | Show the top level pathway column in result | No |
-| `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching) | No |
+| `-g, --graph` | [Create default connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
+| `-gg, --graphGene` | [Create gene connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
+| `-gu, --graphUniprot` | [Create protein connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
+| `-gp, --graphProteoform` | [Create proteoform connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
+
+
+### Command line arguments for __peptides__ and __modified peptides__
+| Argument | Description | Required
+| --- | --- | -- |
+| `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
+| `-o,--output <file>` | Output file path and name | No |
+| `-T, --toplevelpathways` | Show the top level pathway column in result | No |
+| `-r,--range <int>` | Integer number margin error for sites of PTMs. Only for modified peptides.  | No |
+| `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching). Only modified peptides. | No |
 | `-g, --graph` | [Create default connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gg, --graphGene` | [Create gene connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gu, --graphUniprot` | [Create protein connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gp, --graphProteoform` | [Create proteoform connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-f, --fasta` | Fasta file with proteins where to find the peptides | No |
-| `-h, --help` | Print usage and available arguments | No |
-| `-v, --version` | Print version of PathwayMatcher | No |
 
-### Command line arguments for peptides and modified peptides
+### Command line arguments for __proteoforms__
+
 | Argument | Description | Required
 | --- | --- | -- |
 | `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
+| `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching) | No |
 | `-o,--output <file>` | Output file path and name | No |
 | `-r,--range <int>` | Plus minus positions for the same PTM site | No |
 | `-T, --toplevelpathways` | Show the top level pathway column in result | No |
-| `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching) | No |
 | `-g, --graph` | [Create default connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gg, --graphGene` | [Create gene connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gu, --graphUniprot` | [Create protein connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gp, --graphProteoform` | [Create proteoform connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
-| `-f, --fasta` | Fasta file with proteins where to find the peptides | No |
-| `-h, --help` | Print usage and available arguments | No |
-| `-v, --version` | Print version of PathwayMatcher | No |
-
-### Command line arguments for proteoforms
-
-| Argument | Description | Required
-| --- | --- | -- |
-| `-g, --graph` | [Create default connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
-| `-gg, --graphGene` | [Create gene connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
-| `-gu, --graphUniprot` | [Create protein connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
-| `-gp, --graphProteoform` | [Create proteoform connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
-| `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
-| `-o,--output <file>` | Output file path and name | No |
-| `-r,--range <int>` | Plus minus positions for the same PTM site | No |
-| `-T, --toplevelpathways` | Show the top level pathway column in result | No |
-| `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching) | No |
-| `-f, --fasta` | Fasta file with proteins where to find the peptides | No |
-| `-h, --help` | Print usage and available arguments | No |
-| `-v, --version` | Print version of PathwayMatcher | No |
-
--g, --graph                Create default connection graph according to input type.
-      -gg, --graphGene       Create gene connection graph
-      -gp, --graphProteoform Create proteoform connection graph
-      -gu, --graphUniprot    Create protein connection graph
-  -i, --input=<input_path>   Input file with path
-  -m, --matchType=<matchType>
-                             Proteoform match criteria.
-                             Valid values: STRICT, SUPERSET, SUPERSET_NO_TYPES,
-                               SUBSET, SUBSET_NO_TYPES, ONE, ONE_NO_TYPES.
-                             Default: SUBSET
-  -o, --output=<output_path> Path to directory for the output files: search.tsv
-                               (list of reactions and pathways containing the
-                               input), analysis.tsv (over-representation analysis)
-                               and networks files.
-  -r, --range=<range>        Integer range of error for PTM sites.
-                             Default: 0
-  -T, --topLevelPathways     Show Top Level Pathways in the search result.
 
 * The paths to the files can be relative or absolute:
 ~~~~
@@ -112,3 +85,5 @@ If the configuration arguments for the PathwayMatcher are not specified in the c
 | `-r,--range` | 0 |
 | `-T,--showTopLevelPathways` | False |
 | `-m,--matchType` | SUPERSET |
+| `-i, --input` | no value |
+| `-o, --output`| no value |

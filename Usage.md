@@ -100,7 +100,7 @@ docker run \
     -v /c/Users/MyUser/input/:/home/input/ \
     -v /c/Users/MyUser/output/:/home/output/ \
  --name myContainer pathwaymatcher \
- -t uniprot \
+ match-uniprot \
  -i /home/input/inputFile.txt \
  -o /home/output/ \
  -T - g 
