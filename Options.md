@@ -19,7 +19,7 @@ It is possible to customize the functions of PathwayMatcher using command line a
 | Argument | Description | Required
 | --- | --- | -- |
 | `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
-| `-o,--output <file>` | Output file path and name | No |
+| `-o,--output <output_prefix>` | Path and prefix for the output files: search.tsv (list of reactions and pathways containing the input), analysis.tsv (over-representation analysis) and networks files.  | No |
 | `-T, --toplevelpathways` | Show the top level pathway column in result | No |
 | `-g, --graph` | [Create default connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
 | `-gg, --graphGene` | [Create gene connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
@@ -31,7 +31,7 @@ It is possible to customize the functions of PathwayMatcher using command line a
 | Argument | Description | Required
 | --- | --- | -- |
 | `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
-| `-o,--output <file>` | Output file path and name | No |
+| `-o,--output <output_prefix>` | Path and prefix for the output files: search.tsv (list of reactions and pathways containing the input), analysis.tsv (over-representation analysis) and networks files. | No |
 | `-T, --toplevelpathways` | Show the top level pathway column in result | No |
 | `-r,--range <int>` | Integer number margin error for sites of PTMs. Only for modified peptides.  | No |
 | `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching). Only modified peptides. | No |
@@ -47,7 +47,7 @@ It is possible to customize the functions of PathwayMatcher using command line a
 | --- | --- | -- |
 | `-i,--input <file>`| Input file path and name relative to the location of the jar file. | Yes |
 | `-m, --matchType <type>` | [Proteoform match criteria](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching) | No |
-| `-o,--output <file>` | Output file path and name | No |
+| `-o,--output <output_prefix>` | Path and prefix for the output files | No |
 | `-r,--range <int>` | Plus minus positions for the same PTM site | No |
 | `-T, --toplevelpathways` | Show the top level pathway column in result | No |
 | `-g, --graph` | [Create default connection graph](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Protein-connection-graph) | No |
@@ -86,4 +86,4 @@ If the configuration arguments for the PathwayMatcher are not specified in the c
 | `-T,--showTopLevelPathways` | False |
 | `-m,--matchType` | SUPERSET |
 | `-i, --input` | no value |
-| `-o, --output`| no value |
+| `-o, --output`| Empty string |
