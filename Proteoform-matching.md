@@ -15,11 +15,11 @@ The matching types defined for PathwayMatcher are:
 The matching type is specified using the command line argument __-m__ or __--matchType__ with the desired
 matching type:
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m superset -i myFile.txt
+java -jar PathwayMatcher.jar match-proteoforms -m superset -i myFile.txt
 ~~~~
 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m strict -i myFile.txt
+java -jar PathwayMatcher.jar match-proteoforms -m strict -i myFile.txt
 ~~~~
 
 ### Superset
@@ -168,7 +168,7 @@ P20908;00038:null,00039:null,00162:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m strict -i resources/input/UseCases/P20908/Strict/example1.txt 
+java -jar PathwayMatcher.jar match-proteoforms -m strict -i resources/input/UseCases/P20908/Strict/example1.txt 
 ~~~~
 
 Selected proteoforms:
@@ -185,7 +185,7 @@ P20908
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m strict -i resources/input/UseCases/P20908/Strict/example2.txt 
+java -jar PathwayMatcher.jar match-proteoforms -m strict -i resources/input/UseCases/P20908/Strict/example2.txt 
 ~~~~
 
 Selected proteoforms:
@@ -204,7 +204,7 @@ P20908;00038:null,00039:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m superset -i resources/input/UseCases/P20908/Superset/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m superset -i resources/input/UseCases/P20908/Superset/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -223,7 +223,7 @@ P20908;00038:null,00039:null,01914:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m superset -i resources/input/UseCases/P20908/Superset/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m superset -i resources/input/UseCases/P20908/Superset/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -246,7 +246,7 @@ P20908;00037:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m subset -i resources/input/UseCases/P20908/Subset/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m subset -i resources/input/UseCases/P20908/Subset/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -264,7 +264,7 @@ P20908;00039:null,00162:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m subset -i resources/input/UseCases/P20908/Subset/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m subset -i resources/input/UseCases/P20908/Subset/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -283,7 +283,7 @@ P20908;00038:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m one -i resources/input/UseCases/P20908/One/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m one -i resources/input/UseCases/P20908/One/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -303,7 +303,7 @@ P20908;00039:null,01914:null
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m one -i resources/input/UseCases/P20908/One/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m one -i resources/input/UseCases/P20908/One/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -346,7 +346,7 @@ P06241-1;00048:420,00068:2
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m strict -i resources/input/UseCases/P06241/Strict/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m strict -i resources/input/UseCases/P06241/Strict/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -363,7 +363,7 @@ P06241;00048:531
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m strict -i resources/input/UseCases/P06241/Strict/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m strict -i resources/input/UseCases/P06241/Strict/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -382,7 +382,7 @@ P06241-1;00048:420,00068:2
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m superset -i resources/input/UseCases/P06241/Superset/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m superset -i resources/input/UseCases/P06241/Superset/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -400,7 +400,7 @@ P06241;00048:420
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m superset -r 5 -i resources/input/UseCases/P06241/Superset/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m superset -r 5 -i resources/input/UseCases/P06241/Superset/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -419,7 +419,7 @@ P06241;00048:420
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m subset -r 5 -i resources/input/UseCases/P06241/Subset/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m subset -r 5 -i resources/input/UseCases/P06241/Subset/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -437,7 +437,7 @@ P06241;
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m subset -i resources/input/UseCases/P06241/Subset/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m subset -i resources/input/UseCases/P06241/Subset/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -460,7 +460,7 @@ P06241;00048:420
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m one -i resources/input/UseCases/P06241/One/example1.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m one -i resources/input/UseCases/P06241/One/example1.txt -o output/
 ~~~~
 
 Selected proteoforms:
@@ -479,7 +479,7 @@ P06241;00046:21,00048:420,00048:531
 
 COMMAND: 
 ~~~~
-java -jar PathwayMatcher.jar -t proteoform -m one -i resources/input/UseCases/P06241/One/example2.txt -o output/
+java -jar PathwayMatcher.jar match-proteoforms -m one -i resources/input/UseCases/P06241/One/example2.txt -o output/
 ~~~~
 
 Selected proteoforms:

@@ -9,7 +9,7 @@ The input can be:
 ### SNP rsId list:
 The file contains one rsid identifier as defined in [dbSNP](https://www.ncbi.nlm.nih.gov/projects/SNP/)<sup>[\[1\]](#references)</sup> on each row. The list must be ordered by chromosome and base pair (bp). The list must not have duplicates. All rsids must appear in the [human assembly GRCh37.p13](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.25/).
 
-Command line argument: __-t rsid__
+Command line argument: __match-rsids__
 
 Example:
 ~~~~
@@ -22,7 +22,7 @@ rs375798137
 ### Chromosome and base pair
 Genetic variants can also be represented using the chromosome and the base pair numbers. The input should be sorted by chromosome number and then by base pair. 
 
-Command line argument: __-t chrbp__
+Command line argument: __match-chrbp__
 
 Example:
 ~~~~
@@ -41,7 +41,7 @@ It also allows the possibility to specify only the first 4 columns in the data s
 
 Whenever a value is missing, it is represented by a ".". The value for the columns CHROM, POS and REF are mandatory, only the column for ID can have missing values. The  data records do not need to be ordered by chromosome and base. The search will only take into account the Single Nucleotide Polymorphisms present in the [human assembly GRCh37.p13](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.25/).
 
-Command line argument: __-t vcf__
+Command line argument: __match-vcf__
 
 Example:
 ~~~~
@@ -75,7 +75,7 @@ Example:
 # Genes
 File with a one gene name in each line. Genes follow the [HUGO gene nomenclature](https://www.genenames.org/)<sup>[\[3\]](#references)</sup>
 
-Command line argument: __-t gene__
+Command line argument: __match-genes__
 
 Example:
 ~~~~
@@ -96,7 +96,7 @@ CXCL8
 ### UniProt Accession list
 File with a one Uniprot Accession <sup>[\[5\]](#references)</sup> in each line.
  
-Command line argument: __-t uniprot__
+Command line argument: __match-uniprot__
 
 Example:
 ~~~~
@@ -114,7 +114,7 @@ Q9UQC2
 ### Ensembl identifier list
 File with a one Ensembl identifier <sup>[\[6\]](#references)</sup> in each line.
  
-Command line argument: __-t ensembl__
+Command line argument: __match-ensembl__
 
 Example:
 ~~~~
@@ -144,7 +144,7 @@ The input file contains one line for each proteoform.
 
  In order to map the proteoforms to reactions and pathways, it is necessary to decide if the proteoforms in the input are equivalent to the proteoforms annotated in the Reactome database. You can read more about this criteria [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Proteoform-matching).<br>
 
-Command line argument: __-t proteoform__
+Command line argument: __match-proteoforms__
 
 Each line must follow any of these patterns:
 - A single protein with no modifications
@@ -204,7 +204,7 @@ Note: One goal of PathwayMatcher is to show a proof of concept tool that perform
 ### Simple list
 File with one peptide sequence per line. 
 
-Command line argument: __-t peptide__. It is also necessary to set a __-f__ argument for the fasta file with the proteins that serve as search space for the peptides.
+Command line argument: __match-peptides__. It is also necessary to set a __-f__ argument for the fasta file with the proteins that serve as search space for the peptides.
 
 _Note: for a better handling of the protein inference problem<sup>[\[4\]](#references)</sup>, it is recommended to build proteins from the given peptide list._
 
@@ -231,7 +231,7 @@ CVMEYHQATGTLSAHFRNMSLKRIKRADRRGAESVTEEKF
 
 Each line of the file corresponds to a single peptide with post-translational modifications. It has two fields: peptide sequence and a set of PTMs. Each PTM with a MOD type and the site number. The site of the modification is relative to the peptide sequence coordinates base 1.
 
-Command line argument: __-t ,modifiedpeptide__
+Command line argument: __match-modified-peptides__
 
 Example: 
 ~~~~
