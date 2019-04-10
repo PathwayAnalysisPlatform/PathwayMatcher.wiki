@@ -398,7 +398,7 @@ __Table 1__: Human proteins participating in the highest number of pathways in R
 |Q07889| SOS1| Son of sevenless homolog 1| 118| 107|
 
 
-* Number of reactions and pathways for proteoforms with at least one ptm, and that participate in at least one reaction and pathway (__Supplementary Table 2__). Note that proteoforms also differentiate between isoforms.
+* Number of reactions and pathways for proteoforms with at least one ptm, and that participate in at least one reaction and pathway. Note that proteoforms also differentiate between isoforms.
 ~~~~
 MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
 WITH DISTINCT pe, re
