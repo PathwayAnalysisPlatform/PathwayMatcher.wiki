@@ -1,6 +1,6 @@
 library(ggplot2)
 
-df <- read.csv(file = "PTM_Frequencies.csv", header = T)
+df <- read.csv(file = "../../resources/PTM_Frequencies.csv", header = T)
 names(df) <- c("Frequency", "Type")
 df$Type <- gsub("\"", "", df$Type) 
 df$Type <- factor(df$Type, levels = df$Type)
