@@ -382,7 +382,9 @@ ORDER BY pathwayCount DESC
 ~~~~
 
 __Table 1__: Human proteins participating in the highest number of pathways in Reactome. Note that the Reactions Mapped column shows the number of reactions that are part of the mapped pathways. A protein may participate in a reaction that was not assigned to a pathway, and a reaction can be included in multiple pathways.
-| Gene| Protein name| Reactions Mapped| Pathways Mapped|
+
+
+|Protein Accession| Gene| Protein name| Reactions Mapped| Pathways Mapped|
 |---|---|---|---|---|
 |P62979| RPS27A| Ubiquitin-40S ribosomal protein S27a| 306| 292|
 |P62987| UBA52| Ubiquitin-60S ribosomal protein L40| 299| 288|
@@ -413,8 +415,10 @@ LIMIT 10
 ~~~~
 
 __Table 2__: Human proteoforms participating in the highest number of pathways in Reactome.
-| Gene | Protein name| PTMs| Reactions Mapped| Pathways Mapped|
-|---|---|---|---|---|
+
+
+|Protein Accession| Gene | Protein name| PTMs| Reactions Mapped| Pathways Mapped|
+|---|---|---|---|---|---|
 |P28482| MAPK1| Mitogen-activated protein kinase 1| [00047:185, 00048:187]| 48| 111|
 |P27361| MAPK3| Mitogen-activated protein kinase 3| [00047:202, 00048:204]| 43| 95|
 |P31749| AKT1| RAC-alpha serine/threonine-protein kinase ecNumber2.7.11.1/ecNumber| [00046:473, 00047:308]| 51| 78|
