@@ -83,8 +83,22 @@ P27361	 P28562  Reaction R-HSA-5675373  output	 catalyst
 O43524	 P84022	 Complex  R-HSA-1535906	component component
 ~~~~
 
+# Visualization and follow-up analysis
+
+The interaction network files can be easily processed by Cytoscape<sup>[\[4\]](#references)</sup> or the Igraph library to perform further analysis. Here we provide suggestions of useful tutorials for this purpose:
+* Cytoscape:
+  * [Load the network](https://cytoscape.github.io/cytoscape-tutorials/protocols/importing-data-from-tables/#/)
+  * [Selecting hub nodes](https://cytoscape.github.io/cytoscape-tutorials/protocols/filtering-by-selection/#/)
+  * [Creating subnetworks]()
+  * [Applying layouts](https://cytoscape.github.io/cytoscape-tutorials/protocols/network-layout/#/)
+  * [Setting styles](https://cytoscape.github.io/cytoscape-tutorials/protocols/mapping-data/#/)
+  * [Saving results](https://cytoscape.org/cytoscape-tutorials/protocols/tour-of-cytoscape/#/7)
+
+In addition to that, people can use as examples the scripts we used to generate the publication figures [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/tree/master/scripts).
+
 # References
 
 \[1\] [UniProt: the universal protein knowledgebase. Nucleic Acids Res. 45: D158-D169 (2017)](http://dx.doi.org/doi:10.1093/nar/gkw1099) <br>
 \[2\] [HUGO gene nomenclature](https://www.genenames.org/) <br>
 \[3\] [Ferres L., Parush A., Li Z., Oppacher Y., Lindgaard G. (2006) Representing and Querying Line Graphs in Natural Language: The iGraph System. In: Butz A., Fisher B., Krüger A., Olivier P. (eds) Smart Graphics. SG 2006. Lecture Notes in Computer Science, vol 4073. Springer, Berlin, Heidelberg](https://doi.org/10.1007/11795018_25) <br>
+\[4\] [Shannon P, Markiel A, Ozier O, Baliga NS, Wang JT, Ramage D, Amin N, Schwikowski B, Ideker T. Cytoscape: a software environment for integrated models of biomolecular interaction networks. Genome Research 2003 Nov; 13(11):2498-504](https://www.ncbi.nlm.nih.gov/pubmed/14597658)
