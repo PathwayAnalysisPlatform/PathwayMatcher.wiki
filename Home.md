@@ -16,7 +16,7 @@ PathwayMatcher was presented at the ASHG 2017, the corresponding poster can be f
 
 PathwayMatcher is composed by four java project modules called: Extractor, Model, Methods and PathwayMatcher. 
 
-![Image with the overall structure of PathwayMatcher.](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/blob/master/figures/wiki/architecture.png)
+![Image with the overall structure of PathwayMatcher.](figures/wiki/architecture.png?raw=true)
 
 * [Extractor](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/tree/master/src/main/java/extractor/) is the module to gather the reference data to perform the mapping of omics data to pathways from Varian Effect Predictor<sup>[\[1\]](#references)</sup> and Reactome<sup>[\[2\]](#references)</sup>.
 * [Model](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/tree/master/src/main/java/model/) defines the classes to represent the biological entities handled in the analysis process.
