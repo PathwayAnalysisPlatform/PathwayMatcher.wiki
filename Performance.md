@@ -56,7 +56,7 @@ Variants from the [human assembly GRCh37.p13](https://www.ncbi.nlm.nih.gov/assem
 
 ## Files
 
-* Cypher queries: [Statistics.md](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Statistics.md)
+* Cypher queries: [Statistics](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Statistics)
 * Reactions and pathways mapped per protein: [HitsPerProtein.csv](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/blob/master/resources/HitsPerProtein.csv.gz)
 * Reactions and pathways mapped by each proteoform: [HitsPerProteoform.csv](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/blob/master/resources/HitsPerProteoform.csv.gz)
 * Reactions and pathways per protein/proteoform: [plotHits_v2.R](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/scripts/wiki_figures/plotHits_v2.R)
