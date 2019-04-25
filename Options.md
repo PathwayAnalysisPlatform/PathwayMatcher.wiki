@@ -84,6 +84,6 @@ If the configuration arguments for the PathwayMatcher are not specified in the c
 | --- | --- |
 | `-r,--range` | 0 |
 | `-T,--showTopLevelPathways` | False |
-| `-m,--matchType` | SUPERSET |
+| `-m,--matchType` | SUBSET |
 | `-i, --input` | no value |
 | `-o, --output`| Empty string |

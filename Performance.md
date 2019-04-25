@@ -4,7 +4,7 @@ __PathwayMatcher__ was benchmarked against different reference datasets covering
 
 In all cases, response time increases with query size until reaching a plateau indicative of a near-complete coverage of pathways for the given input type. As expected, protein identifiers provide the lowest response time, completing within less than a minute. Mapping peptides and genetic variants to proteins adds additional computation complexity resulting in response time of approximately one and two minutes, respectively. Finally, proteoform matching, the most demanding task computationally, shows a response time increasing linearly until reaching 3.5 min. 
 
-![](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/blob/master/figures/performance/PerformanceAll.png)
+![](figures/performance/PerformanceAll.png?raw=true)
 
 *Response time of PathwayMatcher using (A) proteins in blue, (B) proteoforms in green, (C) peptides in yellow, and (D) genetic variants in red. Response time in minutes is plotted against query size. Mean is displayed as solid line and 95% range as ribbon.*
 
@@ -56,11 +56,11 @@ Variants from the [human assembly GRCh37.p13](https://www.ncbi.nlm.nih.gov/assem
 
 ## Files
 
-* Cypher queries: [Statistics.md](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Statistics.md)
+* Cypher queries: [Statistics](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Statistics)
 * Reactions and pathways mapped per protein: [HitsPerProtein.csv](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/blob/master/resources/HitsPerProtein.csv.gz)
 * Reactions and pathways mapped by each proteoform: [HitsPerProteoform.csv](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/blob/master/resources/HitsPerProteoform.csv.gz)
 * Reactions and pathways per protein/proteoform: [plotHits_v2.R](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/scripts/wiki_figures/plotHits_v2.R)
-* Performance times: [times.csv](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/tree/master/resources/times.csv)
+* Performance times MISSING RESOURCE: [times.csv](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/blob/master/resources/times.csv)
 * Performance plots: [makePerformancePlots.R](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/scripts/performance_tests/makePerformancePlots.R)
 
 ## Generate times
