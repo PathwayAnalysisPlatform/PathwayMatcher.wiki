@@ -1,8 +1,10 @@
-# Cypher queries to obtain statistics about the Pathway Network
+# Pathway Network statistics
+
+* The numbers are obtained against Reactome v68.
 
 # Physical entities
 
-The total number of PhysicalEntity objects for human that are associated to a UniProt accession: 24198 
+The total number of PhysicalEntity objects for human that are associated to a UniProt accession: 24470 
 ~~~~
 MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
 RETURN DISTINCT pe.stId, pe.displayName, re.identifier
@@ -10,20 +12,20 @@ RETURN DISTINCT pe.stId, pe.displayName, re.identifier
 
 # Proteins
 
-* Count UniProt accessions related to human PhysicalEntity objects: 10763
+* Count UniProt accessions related to human PhysicalEntity objects: 10825
 ~~~~
 MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
 RETURN count(DISTINCT re.identifier) as protein
 ~~~~
 
 * Count number of human PhysicalEntity objects related to a UniProt accession distinguishing
- between isoform sequences: 10935
+ between isoform sequences: 11000 
  ~~~~
  MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
  RETURN DISTINCT re.identifier, re.variantIdentifier
  ~~~~
  
- * Number of proteins with a specific isoform: 260 
+ * Number of proteins with a specific isoform: 265 
  ~~~~
  MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
   WHERE re.variantIdentifier IS NOT NULL
@@ -95,25 +97,25 @@ RETURN min(pathwayCount) as minPathwayCount, avg(pathwayCount) as avgPathwayCoun
 
 |Min|Average|Max|
 |---|---|---|
-|0|7.083|315|
+|0|7.327|318|
 
 * Reactions per protein with at least one annotated reaction
 
 |Min |Average | Max|
 | --- | --- | --- |
-| 1 | 7.424 | 315 |
+| 1 | 7.677 | 318 |
 
 * Pathways per protein
 
 |Min |Average | Max|
 | --- | --- | --- |
-|0|8.330|292|
+|0|8.454|293|
 
 * For proteins with at least one pathway annotated
 
 |Min |Average | Max|
 | --- | --- | --- |
-|1|8.733|292|
+|1|8.858|293|
 
 
 ---------------------------------------------------------------------------------------------------------------------------
@@ -154,7 +156,7 @@ WITH DISTINCT pe, re, ptms
 RETURN DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, collect(DISTINCT pe.stId) as equivalentPe, ptms
 ~~~~
 
-* Get all proteoforms with at least one post translational modification: 3105 (22.37% of the proteoforms)
+* Get all proteoforms with at least one post translational modification: 3137 (22.44% of the proteoforms)
 ~~~~
 MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
 WITH DISTINCT pe, re
@@ -172,9 +174,9 @@ WHERE size(ptms) > 0
                 RETURN DISTINCT isoform, ptms
                 ORDER BY isoform, ptms
 ~~~~
-If we do not distinguish between isoforms then it is 3090 proteoforms (22.26%).
+If we do not distinguish between isoforms then it is 3120 proteoforms (22.32%).
 
-* Number of proteins with at least a post translational modification: 1486 (13.8% of the proteins in Reactome).
+* Number of proteins with at least a post translational modification: 1496 (13.81% of the proteins in Reactome).
 ~~~~
 MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
 WITH DISTINCT pe, re
@@ -192,7 +194,7 @@ WHERE size(ptms) > 0
                 RETURN DISTINCT protein, collect(ptms)
 ~~~~
 
-* Number of proteins with at least a post translational modification distinguishing isoforms: 1520 (14.12%)
+* Number of proteins with at least a post translational modification distinguishing isoforms: 1531 (13%)
 ~~~~
 MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
 WITH DISTINCT pe, re
@@ -293,33 +295,33 @@ RETURN min(pathwayCount) as minPathwayCount, avg(pathwayCount) as avgPathwayCoun
 
 |min|average|max|
 |---|---|---|
-|1|2.232|316|
+|1|2.26|316|
 
 * Reactions per proteoform
 
 |min|average|max|
 |---|---|---|
-|0|6.128|313|
+|0|6.298|316|
 
 *  Reactions per proteoform with at least one reaction annotated
 
 |min|average|max|
 |---|---|---|
-|1|6.494|313|
+|1|6.666|316|
 
 * Pathways per proteoform
 
 |min|average|max|
 |---|---|---|
-|0|7.66|291|
+|0|7.758|292|
 
 * Pathways per proteoform with at least one pathway annotated
 
 |min|average|max|
 |---|---|---|
-|1|8.122|291|
+|1|8.215|292|
 
-* Note: Only counting the number of pathways and reactions for the proteins that actually have at least one reaction and pathway annotated. Because in the query, I am not using optional match for the pathway and reaction connection. Use the "OPTIONAL MATCH" for all proteins.
+* Note: They queries for statistics show for all the proteoforms. For the cases of "proteins with at least one reaction and pathway annotated" remove the "OPTIONAL" keyword at "OPTIONAL MATCH (r:Reaction)" or "OPTIONAL MATCH (p:Pathway)".
 * Note: Finds all the pathways using the reactions, no matter the level in the pathway hierarchy.
 
 
@@ -419,16 +421,16 @@ __Table 2__: Human proteoforms participating in the highest number of pathways i
 
 |Protein Accession| Gene | Protein name| PTMs| Reactions Mapped| Pathways Mapped|
 |---|---|---|---|---|---|
-|P28482| MAPK1| Mitogen-activated protein kinase 1| [00047:185, 00048:187]| 48| 111|
-|P27361| MAPK3| Mitogen-activated protein kinase 3| [00047:202, 00048:204]| 43| 95|
-|P31749| AKT1| RAC-alpha serine/threonine-protein kinase ecNumber2.7.11.1/ecNumber| [00046:473, 00047:308]| 51| 78|
-|P31751| AKT2| RAC-beta serine/threonine-protein kinase ecNumber2.7.11.1/ecNumber| [00046:474, 00047:309]| 33| 69|
+|P28482| MAPK1| Mitogen-activated protein kinase 1| [00047:185, 00048:187]| 49| 126|
+|P27361| MAPK3| Mitogen-activated protein kinase 3| [00047:202, 00048:204]| 46| 117|
+|P31749| AKT1| RAC-alpha serine/threonine-protein kinase ecNumber2.7.11.1/ecNumber| [00046:473, 00047:308]| 53| 86|
+|P16220| CREB1| Cyclic AMP-responsive element-binding protein 1| [00046:133]| 15| 78|
+|P31751| AKT2| RAC-beta serine/threonine-protein kinase ecNumber2.7.11.1/ecNumber| [00046:474, 00047:309]| 34| 75|
 |Q9GZV9| FGF23| Fibroblast growth factor 23| [00164:178]| 152| 68|
-|P16220| CREB1| Cyclic AMP-responsive element-binding protein 1| [00046:133]| 13| 68|
-|Q16539| MAPK14| Mitogen-activated protein kinase 14| [00047:180, 00048:182]| 16| 63|
-|Q15759| MAPK11| Mitogen-activated protein kinase 11| [00047:180, 00048:182]| 15| 57|
-|P19174| PLCG1|  1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase gamma-1 ecNumber3.1.4.11/ecNumber| [00048:472, 00048:771, 00048:783, 00048:1253]| 38| 55|
-|Q8WU20| FRS2| Fibroblast growth factor receptor substrate 2 | [00048:196, 00048:306, 00048:349, 00048:392, 00048:436, 00048:471]| 94| 53|
+|Q16539| MAPK14| Mitogen-activated protein kinase 14| [00047:180, 00048:182]| 17| 65|
+|P12931| SRC| Proto-oncogene tyrosine-protein kinase Src| [00048:419, 00068:2]| 44| 59|
+|P19174| PLCG1|  1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase gamma-1 ecNumber3.1.4.11/ecNumber| [00048:472, 00048:771, 00048:783, 00048:1253]| 39| 59|
+|Q9Y243| AKT3| RAC-gamma serine/threonine-protein kinase | [00046:472, 00047:305]| 26| 59|
 
 
 
