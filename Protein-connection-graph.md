@@ -88,12 +88,13 @@ O43524	 P84022	 Complex  R-HSA-1535906	component component
 The interaction networks produced by PathwayMatcher can be easily processed using Cytoscape<sup>[\[4\]](#references)</sup> to perform further analysis. Here we provide suggestions of useful tutorials for this purpose:
 * [Load the network](https://cytoscape.github.io/cytoscape-tutorials/protocols/importing-data-from-tables/#/)
 * [Selecting hub nodes](https://cytoscape.github.io/cytoscape-tutorials/protocols/filtering-by-selection/#/)
-* [Creating subnetworks]()
+* [Selecting subnetworks](http://manual.cytoscape.org/en/stable/Finding_and_Filtering_Nodes_and_Edges.html#finding-and-filtering-nodes-and-edges)
+* [Creating subnetworks](https://cytoscape.org/cytoscape-tutorials/protocols/filtering-by-selection/#/4)
 * [Applying layouts](https://cytoscape.github.io/cytoscape-tutorials/protocols/network-layout/#/)
 * [Setting styles](https://cytoscape.github.io/cytoscape-tutorials/protocols/mapping-data/#/)
 * [Saving results](https://cytoscape.org/cytoscape-tutorials/protocols/tour-of-cytoscape/#/7)
 
-The networks can be also processed programmatically, _e.g._ using [igraph](https://igraph.org/). Examples of handling and plotting in the [R programming language](https://www.r-project.org/) are available in the scripts we used to generate the figures of the publication [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/tree/master/scripts).
+The networks can be also processed programmatically, _e.g._ using [igraph](https://igraph.org/). Examples of handling and plotting in the [R programming language](https://www.r-project.org/) are available in the scripts we used to generate the figures of the publication [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher_Publication/tree/master/R).
 
 # References
 
