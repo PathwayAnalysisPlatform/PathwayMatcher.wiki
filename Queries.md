@@ -1,16 +1,11 @@
-We present next the Cypher language queries to find the numbers shown in the summary statistics. 
-These can also be used to get the protein-pathway mapping used in PathwayMatcher. 
-They can be run against the Neo4j client with the Reactome database loaded.
+We present next the Cypher language queries to find the numbers shown in the summary statistics. These can also be used to get the protein-pathway mapping used in PathwayMatcher. 
 
-# Physical entities
+To run these queries it is required to have Neo4j installed and running with the Reactome Graph database loaded. 
 
-The total number of PhysicalEntity objects for human that are associated to a UniProt accession:
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-RETURN DISTINCT pe.stId, pe.displayName, re.identifier
-~~~~
+* Click [here](https://neo4j.com/docs/operations-manual/current/installation/) for instructions to [download](https://neo4j.com/download-center/#panel2-2) and [install Neo4j](https://neo4j.com/docs/operations-manual/current/installation/).
+* [Reactome graph database](https://reactome.org/download-data).
 
-# Protein mapping
+# Proteins
 
 * Count UniProt accessions related to human PhysicalEntity objects: 
 ~~~~
@@ -104,7 +99,7 @@ LIMIT 10
 
 ---------------------------------------------------------------------------------------------------------------------------
 
-# Proteoforms mapping
+# Proteoforms
 
 * PTM sets per PhysicalEntity, including proteins without modifications (include empty sets)
 ~~~~

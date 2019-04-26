@@ -2,6 +2,8 @@ Here you can find numbers and summary statistics about the entities like protein
 
 The numbers correspond to the mapping in PathwayMatcher 1.9.1 and Reactome v68.
 
+The cypher queries to replicate this numbers are [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/queries).
+
 # Proteins
 
 * Number of UniProt<sup>[\[1\]](#references)</sup> accessions related to human PhysicalEntity objects: 10825
