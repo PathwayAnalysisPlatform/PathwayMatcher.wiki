@@ -2,13 +2,9 @@ Here you can find numbers and summary statistics about the entities like protein
 
 The numbers correspond to the mapping in PathwayMatcher 1.9.1 and Reactome v68.
 
-# Physical entities
-
-The total number of PhysicalEntity objects for human that are associated to a UniProt<sup>[\[1\]](#references)</sup> accession: 24470 
-
 # Proteins
 
-* Number of UniProt accessions related to human PhysicalEntity objects: 10825
+* Number of UniProt<sup>[\[1\]](#references)</sup> accessions related to human PhysicalEntity objects: 10825
 
 * Number of human PhysicalEntity objects related to a UniProt accession distinguishing between isoform sequences: 11000 
  
