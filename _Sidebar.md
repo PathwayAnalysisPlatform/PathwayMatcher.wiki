@@ -22,6 +22,10 @@
 
 ### [Networks](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Networks)
 
+### [Statistics](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Summary-statistics)
+
+### [Replication queries](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/queries)
+
 ***
 
 ### [**Utils**](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Utils)

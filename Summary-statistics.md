@@ -1,423 +1,100 @@
-# Pathway Network statistics
+Here you can find numbers and summary statistics about the entities like proteins and proteoforms in Reactome<sup>[\[1\]](#references)</sup> as well as their mapping to reactions and pathways.
 
-* The numbers are obtained against Reactome v68.
+The numbers correspond to the mapping in PathwayMatcher 1.9.1 and Reactome v68.
 
 # Physical entities
 
-The total number of PhysicalEntity objects for human that are associated to a UniProt accession: 24470 
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-RETURN DISTINCT pe.stId, pe.displayName, re.identifier
-~~~~
+The total number of PhysicalEntity objects for human that are associated to a UniProt<sup>[\[1\]](#references)</sup> accession: 24470 
 
 # Proteins
 
-* Count UniProt accessions related to human PhysicalEntity objects: 10825
-~~~~
-MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
-RETURN count(DISTINCT re.identifier) as protein
-~~~~
+* Number of UniProt accessions related to human PhysicalEntity objects: 10825
 
-* Count number of human PhysicalEntity objects related to a UniProt accession distinguishing
- between isoform sequences: 11000 
- ~~~~
- MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
- RETURN DISTINCT re.identifier, re.variantIdentifier
- ~~~~
+* Number of human PhysicalEntity objects related to a UniProt accession distinguishing between isoform sequences: 11000 
  
- * Number of proteins with a specific isoform: 265 
- ~~~~
- MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
-  WHERE re.variantIdentifier IS NOT NULL
-  RETURN DISTINCT re.identifier, re.variantIdentifier
- ~~~~
+* Number of proteins with an isoform other than the default: 265 
  
 * Number of proteins with more than one isoform: 64 
-~~~~
-MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})
- WHERE re.variantIdentifier IS NOT NULL
- WITH DISTINCT re.identifier as accession, collect(DISTINCT re.variantIdentifier) as isoforms
- WHERE size(isoforms) > 1
- RETURN DISTINCT accession, isoforms
-~~~~
 
-* Number of reactions per protein:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-MATCH (r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE r.speciesName = 'Homo sapiens'
-WITH re.identifier as protein, collect(DISTINCT pe.stId) as peSet, collect(DISTINCT r.stId) as reactionSet
-RETURN DISTINCT protein, size(reactionSet) as reactionCount
-~~~~
-
-* Number of pathways for each protein:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-MATCH (p:Pathway{speciesName:'Homo sapiens'})-[:hasEvent*]->(r:Reaction{speciesName:'Homo sapiens'})-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WITH re.identifier as protein, collect(DISTINCT p.stId) as pathwaySet
-RETURN protein, size(pathwaySet) as pathwayCount
-~~~~
-
-* Number of reactions and pathways for each protein:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-OPTIONAL MATCH (p:Pathway{speciesName:'Homo sapiens'})-[:hasEvent*]->(r:Reaction{speciesName:'Homo sapiens'})-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WITH re.identifier as protein, collect(DISTINCT p.stId) as pathwaySet, collect(DISTINCT r.stId) as reactionSet
-RETURN protein, size(pathwaySet) as pathwayCount, size(reactionSet) as reactionCount
-~~~~
-
-* Statistics of reactions for all proteins:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-MATCH (r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE r.speciesName = 'Homo sapiens'
-WITH re.identifier as protein, collect(DISTINCT pe.stId) as peSet, collect(DISTINCT r.stId) as reactionSet
-WITH DISTINCT protein, size(reactionSet) as reactionCount
-RETURN min(reactionCount) as minReactionCount, avg(reactionCount) as avgReactionCount, max(reactionCount) as maxReactionCount
-~~~~
-
-* Statistics of pathways for all proteins:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-OPTIONAL MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens'
-WITH re.identifier as protein, collect(DISTINCT pe.stId) as peSet, collect(DISTINCT p.stId) as pathwaySet
-WITH protein, size(pathwaySet) as pathwayCount
-RETURN min(pathwayCount) as minPathwayCount, avg(pathwayCount) as avgPathwayCount, max(pathwayCount) as maxPathwayCount
-~~~~
-
-### Results
-
-* Reactions per protein
+* Reactions per protein:
 
 |Min|Average|Max|
 |---|---|---|
 |0|7.327|318|
 
-* Reactions per protein with at least one annotated reaction
+* Reactions per protein with at least one annotated reaction:
 
 |Min |Average | Max|
 | --- | --- | --- |
 | 1 | 7.677 | 318 |
 
-* Pathways per protein
+* Pathways per protein:
 
 |Min |Average | Max|
 | --- | --- | --- |
 |0|8.454|293|
 
-* For proteins with at least one pathway annotated
+* For proteins with at least one pathway annotated:
 
 |Min |Average | Max|
 | --- | --- | --- |
 |1|8.858|293|
 
+* Human proteins participating in the highest number of pathways in Reactome:
+
+|Protein Accession| Gene| Protein name| Reactions Mapped| Pathways Mapped|
+|---|---|---|---|---|
+|P62979| RPS27A| Ubiquitin-40S ribosomal protein S27a| 309| 293|
+|P62987| UBA52| Ubiquitin-60S ribosomal protein L40| 302| 289|
+|P0CG47| UBB| Polyubiquitin-B| 282| 271|
+|P0CG48| UBC| Polyubiquitin-C| 282| 271|
+|P28482| MAPK1| Mitogen-activated protein kinase 1| 71| 134|
+|P27361| MAPK3| Mitogen-activated protein kinase 3| 67| 127|
+|P0DP23| CALM1| Calmodulin-1| 79| 122|
+|Q07889| SOS1| Son of sevenless homolog 1| 123| 109|
+|P67775| PPP2CA| Serine/threonine-protein phosphatase 2A catalytic subunit alpha| 61 | 107|
+|P27986| PIK3R1| Phosphatidylinositol 3-kinase regulatory subunit alpha| 111 | 106|
+
+Note that the Reactions Mapped column shows the number of reactions that are part of the mapped pathways. A protein may participate in a reaction that was not assigned to a pathway. A reaction can also be part of multiple pathways.
 
 ---------------------------------------------------------------------------------------------------------------------------
 # Proteoforms
 
-* PTM sets per PhysicalEntity, including proteins without modifications (include empty sets)
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-OPTIONAL MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens'
-WITH DISTINCT re.identifier as protein, pe, collect(DISTINCT p.stId) as pathwaySet
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(mr)
-RETURN DISTINCT protein, pe.stId, pathwaySet, collect(mr.coordinate) as ptmSet
-ORDER BY protein
-~~~~
+* Total number of proteoforms: 13978
 
-* Count PTMSets for each protein:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(mr)
-WITH DISTINCT re.identifier as protein, pe, collect(mr.coordinate) as ptmSet
-WITH DISTINCT protein, size(collect(ptmSet)) as ptmSetCount
-RETURN min(ptmSetCount), avg(ptmSetCount), max(ptmSetCount)
-~~~~
+* Proteoforms with at least one post translational modification: 3137 (22.44% of the proteoforms)
 
-* Get all proteoforms: 
-
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe, re, tm.coordinate as coordinate, mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT pe, re, COLLECT(type + ":" + CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END) AS ptms
-WITH DISTINCT pe, re, ptms
-RETURN DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, collect(DISTINCT pe.stId) as equivalentPe, ptms
-~~~~
-
-* Get all proteoforms with at least one post translational modification: 3137 (22.44% of the proteoforms)
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe.stId AS physicalEntity,
-                re.identifier AS protein,
-                re.variantIdentifier AS isoform,
-                tm.coordinate as coordinate, 
-                mod.identifier as type ORDER BY type, coordinate
-WITH DISTINCT physicalEntity,
-				protein,
-                CASE WHEN isoform IS NOT NULL THEN isoform ELSE protein END as isoform,
-                COLLECT(type + ":" + CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END) AS ptms
-WHERE size(ptms) > 0
-                RETURN DISTINCT isoform, ptms
-                ORDER BY isoform, ptms
-~~~~
-If we do not distinguish between isoforms then it is 3120 proteoforms (22.32%).
-
-* Number of proteins with at least a post translational modification: 1496 (13.81% of the proteins in Reactome).
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe.stId AS physicalEntity,
-                re.identifier AS protein,
-                re.variantIdentifier AS isoform,
-                tm.coordinate as coordinate, 
-                mod.identifier as type ORDER BY type, coordinate
-WITH DISTINCT physicalEntity,
-				protein,
-                CASE WHEN isoform IS NOT NULL THEN isoform ELSE protein END as isoform,
-                COLLECT(type + ":" + CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END) AS ptms
-WHERE size(ptms) > 0
-                RETURN DISTINCT protein, collect(ptms)
-~~~~
-
-* Number of proteins with at least a post translational modification distinguishing isoforms: 1531 (13%)
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe.stId AS physicalEntity,
-                re.identifier AS protein,
-                re.variantIdentifier AS isoform,
-                tm.coordinate as coordinate, 
-                mod.identifier as type ORDER BY type, coordinate
-WITH DISTINCT physicalEntity,
-				protein,
-                CASE WHEN isoform IS NOT NULL THEN isoform ELSE protein END as isoform,
-                COLLECT(type + ":" + CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END) AS ptms
-WHERE size(ptms) > 0
-                RETURN DISTINCT isoform, collect(ptms)
-~~~~
-
-* Number of reactions of each proteoform:
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe,
-              re,
-              tm.coordinate as coordinate, 
-              mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT 
-	        pe,
-		    re,
-            COLLECT(CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END + ":" + type) AS ptms
-WITH DISTINCT pe, re, ptms
-OPTIONAL MATCH (r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE r.speciesName = 'Homo sapiens' AND pe.speciesName = 'Homo sapiens'
-RETURN DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, ptms, size(collect(DISTINCT r.stId)) as reactionCount
-ORDER BY protein
-~~~~
-
-* Statistics of reactions of each proteoform:
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe,
-              re,
-              tm.coordinate as coordinate, 
-              mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT 
-	        pe,
-		    re,
-            COLLECT(CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END + ":" + type) AS ptms
-WITH DISTINCT pe, re, ptms
-OPTIONAL MATCH (r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE r.speciesName = 'Homo sapiens' AND pe.speciesName = 'Homo sapiens'
-WITH DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, collect(DISTINCT pe.stId) as equivalentPe, ptms, size(collect(DISTINCT r.stId)) as reactionCount
-RETURN min(reactionCount) as minReactionCount, avg(reactionCount) as avgReactionCount, max(reactionCount) as maxReactionCount
-~~~~
-
-* Number of pathways for each proteoform:
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe, re, tm.coordinate as coordinate, mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT pe, re, COLLECT(CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END + ":" + type) AS ptms
-WITH DISTINCT pe, re, ptms
-MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens' AND pe.speciesName = 'Homo sapiens'
-RETURN DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, ptms, size(collect(DISTINCT p.stId)) as pathwayCount
-~~~~
-
-* Statistics of pathways for each proteoform: 
-~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe,
-              re,
-              tm.coordinate as coordinate, 
-              mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT 
-	        pe,
-		    re,
-            COLLECT(CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END + ":" + type) AS ptms
-WITH DISTINCT pe, re, ptms
-OPTIONAL MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens' AND pe.speciesName = 'Homo sapiens'
-WITH DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, collect(DISTINCT pe.stId) as equivalentPe, ptms, size(collect(DISTINCT p.stId)) as pathwayCount
-RETURN min(pathwayCount) as minPathwayCount, avg(pathwayCount) as avgPathwayCount, max(pathwayCount) as maxPathwayCount
-~~~
-
-### Results
-
-* PTM sets per protein
+* PTM sets per protein:
 
 |min|average|max|
 |---|---|---|
 |1|2.26|316|
 
-* Reactions per proteoform
+* Reactions per proteoform:
 
 |min|average|max|
 |---|---|---|
 |0|6.298|316|
 
-*  Reactions per proteoform with at least one reaction annotated
+*  Reactions per proteoform with at least one reaction annotated:
 
 |min|average|max|
 |---|---|---|
 |1|6.666|316|
 
-* Pathways per proteoform
+* Pathways per proteoform:
 
 |min|average|max|
 |---|---|---|
 |0|7.758|292|
 
-* Pathways per proteoform with at least one pathway annotated
+* Pathways per proteoform with at least one pathway annotated:
 
 |min|average|max|
 |---|---|---|
 |1|8.215|292|
 
-* Note: They queries for statistics show for all the proteoforms. For the cases of "proteins with at least one reaction and pathway annotated" remove the "OPTIONAL" keyword at "OPTIONAL MATCH (r:Reaction)" or "OPTIONAL MATCH (p:Pathway)".
-* Note: Finds all the pathways using the reactions, no matter the level in the pathway hierarchy.
-
-
-* Top proteins participating in most reactions:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-MATCH (r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE r.speciesName = 'Homo sapiens'
-WITH re.identifier as protein, re.displayName as name, re.description as description, collect(DISTINCT pe.stId) as peSet, collect(DISTINCT r.stId) as reactionSet
-RETURN DISTINCT protein, name, description, size(reactionSet) as reactionCount 
-ORDER BY reactionCount DESC
-LIMIT 10
-~~~~
-
-* Top proteins participating in most pathways ant its containing reactions:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:"UniProt"})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:"Homo sapiens"})
-WITH re, pe
-OPTIONAL MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens'
-WITH re.identifier as protein, re.displayName as name, re.description as description, collect(DISTINCT pe.stId) as peSet, collect(DISTINCT r.stId) as reactionSet, collect(DISTINCT p.stId) as pathwaySet
-RETURN DISTINCT protein, name, description, size(reactionSet) as reactionCount, size(pathwaySet) as pathwayCount
-ORDER BY pathwayCount DESC, reactionCount DESC, protein, name
-LIMIT 10
-~~~~
-
-* Top proteoforms participating in most pathways and its containing reactions:
-~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-OPTIONAL MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe, re, tm.coordinate as coordinate, mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT pe, re, COLLECT(CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END + ":" + type) AS ptms
-WITH DISTINCT pe, re, ptms
-MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens' AND pe.speciesName = 'Homo sapiens'
-RETURN DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, re.displayName as name, re.description as description, ptms, collect(DISTINCT pe.stId) as peSet, size(collect(DISTINCT r.stId)) as reactionCount, size(collect(DISTINCT p.stId)) as pathwayCount
-ORDER BY pathwayCount DESC, reactionCount DESC, protein, name
-LIMIT 10
-~~~
-
-* Prevalence of the different PTM annotations in Reactome. PTM labels are extracted from the Reactome database and the number of proteins annotated with the PTM is displayed for each label. If a protein is carrying multiple instances of the PTM, the PTM is counted only once:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-RETURN DISTINCT count(DISTINCT re) as frequency, mod.displayName as name
-ORDER BY frequency DESC
-LIMIT 20
-~~~~
-
-* Number of reactions and pathways for proteins with at least one ptm in any of its proteoforms, and that participate in at least one reaction and pathway:
-~~~~
-MATCH (re:ReferenceEntity{databaseName:'UniProt'})<-[:referenceEntity]-(pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT re
-MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens'
-RETURN DISTINCT re.identifier as protein, size(collect(DISTINCT r.stId)) as reactionCount, size(collect(DISTINCT p.stId)) as pathwayCount
-ORDER BY pathwayCount DESC
-~~~~
-
-__Table 1__: Human proteins participating in the highest number of pathways in Reactome. Note that the Reactions Mapped column shows the number of reactions that are part of the mapped pathways. A protein may participate in a reaction that was not assigned to a pathway, and a reaction can be included in multiple pathways.
-
-
-|Protein Accession| Gene| Protein name| Reactions Mapped| Pathways Mapped|
-|---|---|---|---|---|
-|P62979| RPS27A| Ubiquitin-40S ribosomal protein S27a| 306| 292|
-|P62987| UBA52| Ubiquitin-60S ribosomal protein L40| 299| 288|
-|P0CG47| UBB| Polyubiquitin-B| 279| 270|
-|P0CG48| UBC| Polyubiquitin-C| 279| 270|
-|P62993| GRB2| Growth factor receptor-bound protein 2| 259| 144|
-|P28482| MAPK1| Mitogen-activated protein kinase 1| 70| 119|
-|P30153| PPP2R1A| Serine/threonine-protein phosphatase 2A 65 kDa regulatory subunit A alpha isoform| 83| 116|
-|P01112| HRAS| GTPase HRas| 89| 112|
-|P01116| KRAS| GTPase KRas| 87| 108|
-|Q07889| SOS1| Son of sevenless homolog 1| 118| 107|
-
-
-* Number of reactions and pathways for proteoforms with at least one ptm, and that participate in at least one reaction and pathway. Note that proteoforms also differentiate between isoforms.
-~~~~
-MATCH (pe:PhysicalEntity{speciesName:'Homo sapiens'})-[:referenceEntity]->(re:ReferenceEntity{databaseName:'UniProt'})
-WITH DISTINCT pe, re
-MATCH (pe)-[:hasModifiedResidue]->(tm:TranslationalModification)-[:psiMod]->(mod:PsiMod)
-WITH DISTINCT pe, re, tm.coordinate as coordinate, mod.identifier as type 
-ORDER BY type, coordinate
-WITH DISTINCT pe, re, COLLECT(type + ":" + CASE WHEN coordinate IS NOT NULL THEN coordinate ELSE "null" END) AS ptms
-WITH DISTINCT pe, re, ptms
-MATCH (p:Pathway)-[:hasEvent*]->(r:Reaction)-[:input|output|catalystActivity|physicalEntity|regulatedBy|regulator|hasComponent|hasMember|hasCandidate*]->(pe)
-WHERE p.speciesName = 'Homo sapiens' AND r.speciesName = 'Homo sapiens' AND pe.speciesName = 'Homo sapiens'
-RETURN DISTINCT CASE WHEN re.variantIdentifier IS NOT NULL THEN re.variantIdentifier ELSE re.identifier END as protein, re.displayName as name, re.description as description, ptms, collect(DISTINCT pe.stId) as peSet, size(collect(DISTINCT r.stId)) as reactionCount, size(collect(DISTINCT p.stId)) as pathwayCount
-ORDER BY pathwayCount DESC, reactionCount DESC, protein, name
-LIMIT 10
-~~~~
-
-__Table 2__: Human proteoforms participating in the highest number of pathways in Reactome.
-
+* Human proteoforms participating in the highest number of pathways in Reactome:
 
 |Protein Accession| Gene | Protein name| PTMs| Reactions Mapped| Pathways Mapped|
 |---|---|---|---|---|---|
@@ -432,5 +109,6 @@ __Table 2__: Human proteoforms participating in the highest number of pathways i
 |P19174| PLCG1|  1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase gamma-1 ecNumber3.1.4.11/ecNumber| [00048:472, 00048:771, 00048:783, 00048:1253]| 39| 59|
 |Q9Y243| AKT3| RAC-gamma serine/threonine-protein kinase | [00046:472, 00047:305]| 26| 59|
 
-
-
+# References
+\[1\] [Fabregat, A. et al. The Reactome Pathway Knowledgebase. Nucleic acids research 46, D649-d655, doi:10.1093/nar/gkx1132 (2018).](https://academic-oup-com.pva.uib.no/nar/article/46/D1/D649/4626770)<br>
+\[2\] [The UniProt Consortium, _UniProt: the universal protein knowledgebase_. NAR (2017)](http://dx.doi.org/doi:10.1093/nar/gkw1099) <br>
