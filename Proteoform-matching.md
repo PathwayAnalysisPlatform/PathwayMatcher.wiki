@@ -7,9 +7,9 @@ The matching types defined for PathwayMatcher are:
 * [superset](#superset) 
 * [subset](#subset)
 * [one](#one)
-* [superset_no_types](#superset)
-* [subset_no_types](#subset)
-* [one_no_types](#one)
+* [superset without types](#superset)
+* [subset without types](#subset)
+* [one without types](#one)
 * [strict](#strict)
 
 The matching type is specified using the command line argument __-m__ or __--matchType__ with the desired
