@@ -70,7 +70,7 @@ Command line argument: __-m subset__ or __-m subset_no_types__ <br>
 
 ### One
 
-At least one input ptms matches or the reference has no PTMs  
+At least one input ptms matches a reference ptm
 
 Command line argument: __-m one__ or __-m one_no_types__ <br>
 
@@ -79,7 +79,7 @@ Command line argument: __-m one__ or __-m one_no_types__ <br>
    * Both have an isoform specified. Ex: P31749-3 
    * Both refer to the default one. Ex: P31749 
 * The PTMs:
-   * At least one input PTM must have a matching reference PTM or the reference has no PTMs
+   * At least one input PTM must have a matching reference PTM 
 * A PTM matches if this two requirements are true:
    * The types match:
       * If chosen _one_ then types should be equal
