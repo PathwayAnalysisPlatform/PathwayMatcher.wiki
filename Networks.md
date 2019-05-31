@@ -4,4 +4,4 @@ Networks files constructed using all the entities in PathwayMatcher are availabl
 
 # Statistics on the networks
 
-The cypher queries and statistics about the pathway network, the protein interaction network and the proteoform network can be found [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Statistics).
+The cypher queries and statistics about the pathway network, the protein interaction network and the proteoform network can be found [here](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Summary-statistics).
