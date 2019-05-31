@@ -7,10 +7,11 @@ The matching types defined for PathwayMatcher are:
 * [superset](#superset) 
 * [subset](#subset)
 * [one](#one)
-* [superset_no_types](#superset)
-* [subset_no_types](#subset)
-* [one_no_types](#one)
+* [superset without types](#superset)
+* [subset without types](#subset)
+* [one without types](#one)
 * [strict](#strict)
+* [accession](#accession)
 
 The matching type is specified using the command line argument __-m__ or __--matchType__ with the desired
 matching type:
@@ -70,7 +71,7 @@ Command line argument: __-m subset__ or __-m subset_no_types__ <br>
 
 ### One
 
-At least one input ptms matches or the reference has no PTMs  
+At least one input ptms matches a reference ptm
 
 Command line argument: __-m one__ or __-m one_no_types__ <br>
 
@@ -79,7 +80,7 @@ Command line argument: __-m one__ or __-m one_no_types__ <br>
    * Both have an isoform specified. Ex: P31749-3 
    * Both refer to the default one. Ex: P31749 
 * The PTMs:
-   * At least one input PTM must have a matching reference PTM or the reference has no PTMs
+   * At least one input PTM must have a matching reference PTM 
 * A PTM matches if this two requirements are true:
    * The types match:
       * If chosen _one_ then types should be equal
@@ -107,6 +108,12 @@ Command line argument: __-m strict__  <br>
    * Coordinates are the same:
       * In case they are numbers the should be equal
       * In case they are null, then both should be null.
+
+### Accession
+
+Proteoforms must only share the UniProt accession. This is equivalent conceptually to pathway search at protein level with the command [_match-uniprot_](https://github.com/PathwayAnalysisPlatform/PathwayMatcher/wiki/Options#pathwaymatcher-has-the-following-subcommands), but in this case the results are displayed as participant proteoforms.
+
+Command line argument: __-m accession__  <br>
 
 ### Extra considerations:
 * Negative values, zero or floating-point numbers are invalid as sequence coordinates in the input.
@@ -320,6 +327,35 @@ P20908;00039:null,01914:null
 P20908;01914:null
 ~~~~
 
+## Accession
+
+### Example 1:
+INPUT:
+~~~~
+P20908;00039:null,01914:null
+~~~~
+
+COMMAND: 
+~~~~
+java -jar PathwayMatcher.jar match-proteoforms -m accession -i resources/input/UseCases/P20908/Accession/example1.txt -o output/
+~~~~
+
+Selected proteoforms:
+~~~~
+P20908;
+P20908;00037:null
+P20908;00037:null,00038:null,00039:null
+P20908;00037:null,00039:null
+P20908;00038:null,00039:null
+P20908;00038:null,00039:null,00162:null
+P20908;00038:null,00039:null,01914:null
+P20908;00039:null
+P20908;00039:null,00162:null
+P20908;00039:null,01914:null
+P20908;00162:null
+P20908;01914:null
+~~~~
+
 ## Example P06241 - FYN:
 The Tyrosine-protein kinase Fyn has 8 proteoforms annotated in Reactome:
 ~~~~
@@ -489,4 +525,30 @@ P06241;00046:21,00048:420
 P06241;00048:420
 P06241;00048:420,00068:2
 P06241;00048:531
+~~~~
+
+## Accession
+
+### Example 1:
+
+INPUT:
+~~~~
+P06241;00048:420
+~~~~
+
+COMMAND: 
+~~~~
+java -jar PathwayMatcher.jar match-proteoforms -m accession -i resources/input/UseCases/P06241/Accession/example1.txt -o output/
+~~~~
+
+Selected proteoforms:
+~~~~
+P06241;
+P06241;00046:21,00048:420
+P06241;00048:420
+P06241;00048:420,00068:2
+P06241;00048:531
+P06241;00068:2,00115:3,00115:6
+P06241-1;00048:420,00068:2
+P06241-1;00068:2
 ~~~~
