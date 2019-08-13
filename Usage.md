@@ -78,15 +78,13 @@ java -jar PathwayMatcher-X.Y.Z.jar match-chrbp -i ./variantList.txt -o ./output.
 
 # Docker Container
 
-// TODO: Update this section
-
 In the Docker Terminal, run the command to start a new container _myContainer_ from the PathwayMatcher image:
 ~~~~
 docker run \
     --v /<local_input_path>/:/<container_path/ \
     --v /<local_output_path>/:/<container_path>/ \
     --name myContainer \
-    lfhs/pathwaymatcher:v1.7 <arguments>
+    lfhs/pathwaymatcher:v1.9.1 <arguments>
 ~~~~
 
 * Note that `<local_input_path>` and `<local_output_path>` are absolute paths starting from "/".
